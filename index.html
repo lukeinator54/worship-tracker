@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Weekly Worship Tracker</title>
+
+<style>
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:30px;
+    color:#333;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:30px;
+}
+
+.progress-container{
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    height:28px;
+    margin-bottom:12px;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:#4CAF50;
+    transition:.3s;
+}
+
+.progress-text{
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:25px;
+}
+
+.goal{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:18px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:10px;
+}
+
+.week{
+    background:#fafafa;
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:10px;
+}
+
+.week label{
+    cursor:pointer;
+}
+
+.footer{
+    text-align:center;
+    margin-top:35px;
+    color:#666;
+    font-size:.9em;
+}
+
+button{
+    margin-top:30px;
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    background:#b22222;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#8f1b1b;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Weekly Worship Tracker</h1>
+
+<div class="subtitle">
+Faithfulness is built one week at a time.
+</div>
+
+<div class="goal">
+Goal: <strong>27 of 52 Sundays</strong>
+</div>
+
+<div class="progress-container">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="progress-text" id="progressText">
+0 / 52 Weeks
+</div>
+
+<div class="grid" id="weeks"></div>
+
+<div style="text-align:center;">
+<button onclick="resetTracker()">Reset Tracker</button>
+</div>
+
+<div class="footer">
+Progress is saved automatically on this device.
+</div>
+
+</div>
+
+<script>
+
+const container=document.getElementById("weeks");
+
+for(let i=1;i<=52;i++){
+
+const div=document.createElement("div");
+div.className="week";
+
+div.innerHTML=`
+<label>
+<input type="checkbox" id="week${i}">
+ Week ${i}
+</label>
+`;
+
+container.appendChild(div);
+
+}
+
+function load(){
+
+for(let i=1;i<=52;i++){
+
+const saved=localStorage.getItem("week"+i);
+
+if(saved==="true")
+document.getElementById("week"+i).checked=true;
+
+document.getElementById("week"+i).addEventListener("change",save);
+
+}
+
+updateProgress();
+
+}
+
+function save(){
+
+for(let i=1;i<=52;i++){
+
+localStorage.setItem(
+"week"+i,
+document.getElementById("week"+i).checked
+);
+
+}
+
+updateProgress();
+
+}
+
+function updateProgress(){
+
+let checked=0;
+
+for(let i=1;i<=52;i++){
+
+if(document.getElementById("week"+i).checked)
+checked++;
+
+}
+
+document.getElementById("progressText").innerHTML=
+checked+" / 52 Weeks";
+
+document.getElementById("progressBar").style.width=
+(checked/52*100)+"%";
+
+if(checked>=27){
+document.getElementById("progressText").innerHTML=
+checked+" / 52 Weeks 🎉 Goal Reached!";
+}
+
+}
+
+function resetTracker(){
+
+if(confirm("Reset all progress?")){
+
+localStorage.clear();
+
+location.reload();
+
+}
+
+}
+
+load();
+
+</script>
+
+</body>
+</html>
