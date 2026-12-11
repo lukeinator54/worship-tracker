@@ -78,6 +78,21 @@ h1 {
     background: #b58b3a;
 }
 
+button {
+    background:#b58b3a;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:16px;
+    margin-bottom:15px;
+}
+
+button:hover {
+    opacity:.85;
+}
+
 </style>
 
 </head>
@@ -121,8 +136,14 @@ Small steps. Faithful habits. Growing together.
 Connect with your church family.
 </p>
 
+<h3 id="church">0 / 27 weeks</h3>
+
+<button onclick="addChurch()">
++ Mark This Week
+</button>
+
 <div class="progress">
-<div class="progress-bar"></div>
+<div class="progress-bar" id="churchBar"></div>
 </div>
 
 </div>
@@ -137,8 +158,14 @@ Connect with your church family.
 Grow deeper in God's Word.
 </p>
 
+<h3 id="scripture">0 / 365 days</h3>
+
+<button onclick="addScripture()">
++ Read Today
+</button>
+
 <div class="progress">
-<div class="progress-bar"></div>
+<div class="progress-bar" id="scriptureBar"></div>
 </div>
 
 </div>
@@ -153,10 +180,15 @@ Grow deeper in God's Word.
 Grow in dependence on God.
 </p>
 
-<div class="progress">
-<div class="progress-bar"></div>
-</div>
+<h3 id="prayer">0 / 365 days</h3>
 
+<button onclick="addPrayer()">
++ Prayer Completed
+</button>
+
+<div class="progress">
+<div class="progress-bar" id="prayerBar"></div>
+</div>
 </div>
 
 
@@ -169,15 +201,91 @@ Grow in dependence on God.
 Help others discover Jesus.
 </p>
 
+<h3 id="invite">0 / 12 people</h3>
+
+<button onclick="addInvite()">
++ Invited Someone
+</button>
+
 <div class="progress">
-<div class="progress-bar"></div>
+<div class="progress-bar" id="inviteBar"></div>
 </div>
 
 </div>
 
 
 </div>
+this:
+<script>
 
+let church = Number(localStorage.getItem("church")) || 0;
+let scripture = Number(localStorage.getItem("scripture")) || 0;
+let prayer = Number(localStorage.getItem("prayer")) || 0;
+let invite = Number(localStorage.getItem("invite")) || 0;
+
+
+function update(){
+
+document.getElementById("church").innerHTML =
+church + " / 27 weeks";
+
+document.getElementById("scripture").innerHTML =
+scripture + " / 365 days";
+
+document.getElementById("prayer").innerHTML =
+prayer + " / 365 days";
+
+document.getElementById("invite").innerHTML =
+invite + " / 12 people";
+
+
+document.getElementById("churchBar").style.width =
+(church/27*100)+"%";
+
+document.getElementById("scriptureBar").style.width =
+(scripture/365*100)+"%";
+
+document.getElementById("prayerBar").style.width =
+(prayer/365*100)+"%";
+
+document.getElementById("inviteBar").style.width =
+(invite/12*100)+"%";
+
+}
+
+
+
+function addChurch(){
+church++;
+localStorage.setItem("church",church);
+update();
+}
+
+
+function addScripture(){
+scripture++;
+localStorage.setItem("scripture",scripture);
+update();
+}
+
+
+function addPrayer(){
+prayer++;
+localStorage.setItem("prayer",prayer);
+update();
+}
+
+
+function addInvite(){
+invite++;
+localStorage.setItem("invite",invite);
+update();
+}
+
+
+update();
+
+</script>
 </body>
 
 </html>
