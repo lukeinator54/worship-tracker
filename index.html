@@ -1,232 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Weekly Worship Tracker</title>
+<title>Spiritual Fitness Tracker</title>
 
 <style>
-body{
-    font-family:Arial,Helvetica,sans-serif;
-    background:#f4f4f4;
-    margin:0;
-    padding:30px;
-    color:#333;
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8f5ed;
+    color: #1d2a44;
 }
 
-.container{
-    max-width:700px;
-    margin:auto;
-    background:white;
-    padding:30px;
-    border-radius:15px;
-    box-shadow:0 5px 20px rgba(0,0,0,.15);
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 25px;
 }
 
-h1{
-    text-align:center;
-    margin-bottom:5px;
+.header {
+    text-align: center;
+    padding: 30px 0;
 }
 
-.subtitle{
-    text-align:center;
-    color:#666;
-    margin-bottom:30px;
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #b58b3a;
 }
 
-.progress-container{
-    background:#ddd;
-    border-radius:20px;
-    overflow:hidden;
-    height:28px;
-    margin-bottom:12px;
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
 }
 
-.progress-bar{
-    height:100%;
-    width:0%;
-    background:#4CAF50;
-    transition:.3s;
+.subtitle {
+    font-size: 18px;
+    color: #555;
 }
 
-.progress-text{
-    text-align:center;
-    font-weight:bold;
-    margin-bottom:25px;
+.scripture {
+    background: #1d2a44;
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 25px 0;
+    text-align: center;
 }
 
-.goal{
-    text-align:center;
-    margin-bottom:25px;
-    font-size:18px;
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
 }
 
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
-    gap:10px;
+.card h2 {
+    margin-top: 0;
+    color: #b58b3a;
 }
 
-.week{
-    background:#fafafa;
-    border:1px solid #ddd;
-    border-radius:8px;
-    padding:10px;
+.progress {
+    background: #ddd;
+    height: 15px;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
-.week label{
-    cursor:pointer;
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #b58b3a;
 }
 
-.footer{
-    text-align:center;
-    margin-top:35px;
-    color:#666;
-    font-size:.9em;
-}
-
-button{
-    margin-top:30px;
-    padding:10px 18px;
-    border:none;
-    border-radius:8px;
-    background:#b22222;
-    color:white;
-    cursor:pointer;
-}
-
-button:hover{
-    background:#8f1b1b;
-}
 </style>
 
 </head>
+
+
 <body>
 
 <div class="container">
 
-<h1>Weekly Worship Tracker</h1>
+<div class="header">
+
+<div class="logo">
+Song & Sword
+</div>
+
+<h1>
+Spiritual Fitness Tracker
+</h1>
 
 <div class="subtitle">
-Faithfulness is built one week at a time.
-</div>
-
-<div class="goal">
-Goal: <strong>27 of 52 Sundays</strong>
-</div>
-
-<div class="progress-container">
-<div class="progress-bar" id="progressBar"></div>
-</div>
-
-<div class="progress-text" id="progressText">
-0 / 52 Weeks
-</div>
-
-<div class="grid" id="weeks"></div>
-
-<div style="text-align:center;">
-<button onclick="resetTracker()">Reset Tracker</button>
-</div>
-
-<div class="footer">
-Progress is saved automatically on this device.
+Small steps. Faithful habits. Growing together.
 </div>
 
 </div>
 
-<script>
 
-const container=document.getElementById("weeks");
+<div class="scripture">
 
-for(let i=1;i<=52;i++){
+"Train yourself for godliness."
+<br><br>
+1 Timothy 4:7
 
-const div=document.createElement("div");
-div.className="week";
+</div>
 
-div.innerHTML=`
-<label>
-<input type="checkbox" id="week${i}">
- Week ${i}
-</label>
-`;
 
-container.appendChild(div);
+<div class="card">
 
-}
+<h2>⛪ Church Connection</h2>
 
-function load(){
+<p>
+Connect with your church family.
+</p>
 
-for(let i=1;i<=52;i++){
+<div class="progress">
+<div class="progress-bar"></div>
+</div>
 
-const saved=localStorage.getItem("week"+i);
+</div>
 
-if(saved==="true")
-document.getElementById("week"+i).checked=true;
 
-document.getElementById("week"+i).addEventListener("change",save);
 
-}
+<div class="card">
 
-updateProgress();
+<h2>📖 Scripture</h2>
 
-}
+<p>
+Grow deeper in God's Word.
+</p>
 
-function save(){
+<div class="progress">
+<div class="progress-bar"></div>
+</div>
 
-for(let i=1;i<=52;i++){
+</div>
 
-localStorage.setItem(
-"week"+i,
-document.getElementById("week"+i).checked
-);
 
-}
 
-updateProgress();
+<div class="card">
 
-}
+<h2>🙏 Prayer</h2>
 
-function updateProgress(){
+<p>
+Grow in dependence on God.
+</p>
 
-let checked=0;
+<div class="progress">
+<div class="progress-bar"></div>
+</div>
 
-for(let i=1;i<=52;i++){
+</div>
 
-if(document.getElementById("week"+i).checked)
-checked++;
 
-}
 
-document.getElementById("progressText").innerHTML=
-checked+" / 52 Weeks";
+<div class="card">
 
-document.getElementById("progressBar").style.width=
-(checked/52*100)+"%";
+<h2>🤝 Invite Someone</h2>
 
-if(checked>=27){
-document.getElementById("progressText").innerHTML=
-checked+" / 52 Weeks 🎉 Goal Reached!";
-}
+<p>
+Help others discover Jesus.
+</p>
 
-}
+<div class="progress">
+<div class="progress-bar"></div>
+</div>
 
-function resetTracker(){
+</div>
 
-if(confirm("Reset all progress?")){
 
-localStorage.clear();
-
-location.reload();
-
-}
-
-}
-
-load();
-
-</script>
+</div>
 
 </body>
+
 </html>
